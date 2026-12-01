@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "name": "Soyibjonov_Sardorbek_MI2_nuqtalar",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "nomi": "Bosh kirish darvozasi",
+        "kirish_turi": "asosiy",
+        "ochiq_rejim": "08:00-22:00",
+        "nogironlar_kirishi": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.9423,
+          40.5266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "nomi": "Asosiy foye kirishi",
+        "kirish_turi": "tomoshabin",
+        "ochiq_rejim": "09:00-22:00",
+        "nogironlar_kirishi": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.9423,
+          40.5284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "nomi": "Konsert zali kirishi",
+        "kirish_turi": "tomoshabin",
+        "ochiq_rejim": "10:00-22:30",
+        "nogironlar_kirishi": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.943,
+          40.5284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "nomi": "Ma'muriy kirish",
+        "kirish_turi": "xizmat",
+        "ochiq_rejim": "08:30-18:00",
+        "nogironlar_kirishi": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.9417,
+          40.5282
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "nomi": "Texnik va dekoratsiya kirishi",
+        "kirish_turi": "texnik",
+        "ochiq_rejim": "08:00-20:00",
+        "nogironlar_kirishi": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70.9435,
+          40.5285
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topologik tekshiruv va Xarita — Soyibjonov Sardorbek (MI2)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; margin: 24px; background: #f8fafc; color: #1e293b; }
+    .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    h1 { font-size: 20px; color: #0f172a; margin-bottom: 4px; }
+    .sub { color: #475569; font-size: 14px; margin-bottom: 18px; }
+    #map { height: 420px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 20px; background: #e2e8f0; }
+    .stats { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+    .card { background: #f1f5f9; padding: 12px 18px; border-radius: 8px; border-left: 4px solid #2563eb; }
+    .card strong { display: block; font-size: 18px; color: #0f172a; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .ok { color: #15803d; font-weight: bold; }
+    .err { color: #b91c1c; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Topologik tekshiruv va raqamlashtirilgan qatlamlar ko'rinishi</h1>
+    <div class="sub">Talaba: <strong>Soyibjonov Sardorbek Sarvar o'g'li</strong> | Variant №17: Madaniyat markazi / teatr hududi (Qo'qon shahri) | Sana: <strong>2026-yil 1-dekabr</strong></div>
+    
+    <div id="map"></div>
+
+    <div class="stats" id="stats"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Tekshiruv qoidasi</th>
+          <th>Obyekt(lar)</th>
+          <th>Natija</th>
+          <th>Texnik tafsilot</th>
+        </tr>
+      </thead>
+      <tbody id="results"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const binolar = {"type": "FeatureCollection", "name": "Soyibjonov_Sardorbek_MI2_binolar", "features": [{"type": "Feature", "properties": {"id": 1, "nomi": "Asosiy teatr binosi", "obyekt_turi": "bino", "bino_turi": "madaniy", "maydon_m2": 2450.5, "qavat_soni": 3}, "geometry": {"type": "Polygon", "coordinates": [[[70.9418, 40.5289], [70.9426, 40.5289], [70.9426, 40.5284], [70.9418, 40.5284], [70.9418, 40.5289]]]}}, {"type": "Feature", "properties": {"id": 2, "nomi": "Katta konsert zali bloki", "obyekt_turi": "bino", "bino_turi": "madaniy", "maydon_m2": 1820.0, "qavat_soni": 2}, "geometry": {"type": "Polygon", "coordinates": [[[70.9427, 40.5289], [70.9434, 40.5289], [70.9434, 40.5284], [70.9427, 40.5284], [70.9427, 40.5289]]]}}, {"type": "Feature", "properties": {"id": 3, "nomi": "Ma'muriy bino", "obyekt_turi": "bino", "bino_turi": "mamuriy", "maydon_m2": 760.2, "qavat_soni": 2}, "geometry": {"type": "Polygon", "coordinates": [[[70.9415, 40.5282], [70.942, 40.5282], [70.942, 40.5278], [70.9415, 40.5278], [70.9415, 40.5282]]]}}, {"type": "Feature", "properties": {"id": 4, "nomi": "Kassa va ko'rgazma pavilyoni", "obyekt_turi": "bino", "bino_turi": "madaniy", "maydon_m2": 540.0, "qavat_soni": 1}, "geometry": {"type": "Polygon", "coordinates": [[[70.9421, 40.5282], [70.9426, 40.5282], [70.9426, 40.5279], [70.9421, 40.5279], [70.9421, 40.5282]]]}}, {"type": "Feature", "properties": {"id": 5, "nomi": "Dekoratsiya va ustaxona binosi", "obyekt_turi": "bino", "bino_turi": "xojalik", "maydon_m2": 690.4, "qavat_soni": 1}, "geometry": {"type": "Polygon", "coordinates": [[[70.9435, 40.5288], [70.9441, 40.5288], [70.9441, 40.5283], [70.9435, 40.5283], [70.9435, 40.5288]]]}}, {"type": "Feature", "properties": {"id": 6, "nomi": "Xo'jalik va texnik xizmat binosi", "obyekt_turi": "bino", "bino_turi": "xojalik", "maydon_m2": 410.0, "qavat_soni": 1}, "geometry": {"type": "Polygon", "coordinates": [[[70.9435, 40.5281], [70.944, 40.5281], [70.944, 40.5277], [70.9435, 40.5277], [70.9435, 40.5281]]]}}, {"type": "Feature", "properties": {"id": 7, "nomi": "Markaziy tantana maydoni", "obyekt_turi": "maydon", "bino_turi": "ochiq_maydon", "maydon_m2": 3200.0, "qavat_soni": 0}, "geometry": {"type": "Polygon", "coordinates": [[[70.9418, 40.5277], [70.9433, 40.5277], [70.9433, 40.527], [70.9418, 40.527], [70.9418, 40.5277]]]}}, {"type": "Feature", "properties": {"id": 8, "nomi": "Yozgi sahna va dam olish maydoni", "obyekt_turi": "maydon", "bino_turi": "ochiq_maydon", "maydon_m2": 1550.0, "qavat_soni": 0}, "geometry": {"type": "Polygon", "coordinates": [[[70.9412, 40.5288], [70.9417, 40.5288], [70.9417, 40.5283], [70.9412, 40.5283], [70.9412, 40.5288]]]}}]};
+    const yollar = {"type": "FeatureCollection", "name": "Soyibjonov_Sardorbek_MI2_yollar", "features": [{"type": "Feature", "properties": {"id": 1, "nomi": "Markaziy kirish xiyoboni", "yol_turi": "piyodalar", "uzunlik_m": 145.0, "qoplama": "bruschatka"}, "geometry": {"type": "LineString", "coordinates": [[70.9423, 40.5266], [70.9423, 40.5274], [70.9423, 40.5279]]}}, {"type": "Feature", "properties": {"id": 2, "nomi": "Maydon ko'ndalang yo'lagi", "yol_turi": "piyodalar", "uzunlik_m": 120.0, "qoplama": "bruschatka"}, "geometry": {"type": "LineString", "coordinates": [[70.9415, 40.5274], [70.9423, 40.5274], [70.9435, 40.5274]]}}, {"type": "Feature", "properties": {"id": 3, "nomi": "G'arbiy bino yon yo'lagi", "yol_turi": "piyodalar", "uzunlik_m": 165.0, "qoplama": "asfalt"}, "geometry": {"type": "LineString", "coordinates": [[70.9415, 40.5274], [70.9415, 40.5282], [70.9415, 40.5288]]}}, {"type": "Feature", "properties": {"id": 4, "nomi": "Sharqiy xizmat yo'lagi", "yol_turi": "xizmat", "uzunlik_m": 180.0, "qoplama": "asfalt"}, "geometry": {"type": "LineString", "coordinates": [[70.9435, 40.5274], [70.9435, 40.5281], [70.9435, 40.5288]]}}, {"type": "Feature", "properties": {"id": 5, "nomi": "Shimoliy bog'lovchi yo'lak", "yol_turi": "piyodalar", "uzunlik_m": 210.0, "qoplama": "bruschatka"}, "geometry": {"type": "LineString", "coordinates": [[70.9415, 40.5288], [70.9423, 40.5289], [70.9435, 40.5288]]}}]};
+    const nuqtalar = {"type": "FeatureCollection", "name": "Soyibjonov_Sardorbek_MI2_nuqtalar", "features": [{"type": "Feature", "properties": {"id": 1, "nomi": "Bosh kirish darvozasi", "kirish_turi": "asosiy", "ochiq_rejim": "08:00-22:00", "nogironlar_kirishi": true}, "geometry": {"type": "Point", "coordinates": [70.9423, 40.5266]}}, {"type": "Feature", "properties": {"id": 2, "nomi": "Asosiy foye kirishi", "kirish_turi": "tomoshabin", "ochiq_rejim": "09:00-22:00", "nogironlar_kirishi": true}, "geometry": {"type": "Point", "coordinates": [70.9423, 40.5284]}}, {"type": "Feature", "properties": {"id": 3, "nomi": "Konsert zali kirishi", "kirish_turi": "tomoshabin", "ochiq_rejim": "10:00-22:30", "nogironlar_kirishi": true}, "geometry": {"type": "Point", "coordinates": [70.943, 40.5284]}}, {"type": "Feature", "properties": {"id": 4, "nomi": "Ma'muriy kirish", "kirish_turi": "xizmat", "ochiq_rejim": "08:30-18:00", "nogironlar_kirishi": false}, "geometry": {"type": "Point", "coordinates": [70.9417, 40.5282]}}, {"type": "Feature", "properties": {"id": 5, "nomi": "Texnik va dekoratsiya kirishi", "kirish_turi": "texnik", "ochiq_rejim": "08:00-20:00", "nogironlar_kirishi": false}, "geometry": {"type": "Point", "coordinates": [70.9435, 40.5285]}}]};
+
+    const map = L.map('map', { minZoom: 3, maxZoom: 22 }).setView([40.5279, 70.9426], 17);
+
+    const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxNativeZoom: 18,
+      maxZoom: 22,
+      attribution: '&copy; Esri, Maxar, Earthstar Geographics'
+    });
+
+    const streetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxNativeZoom: 17,
+      maxZoom: 22,
+      attribution: '&copy; Esri, HERE, Garmin, USGS, Intermap'
+    });
+
+    const topoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxNativeZoom: 17,
+      maxZoom: 22,
+      attribution: '&copy; Esri, USGS, NOAA'
+    });
+
+    satelliteLayer.addTo(map);
+
+    L.control.layers({
+      "Sun'iy yo'ldosh tasviri": satelliteLayer,
+      "Ko'cha xaritasi": streetLayer,
+      "Topografik xarita": topoLayer
+    }).addTo(map);
+
+    L.geoJSON(binolar, {
+      style: f => ({
+        color: f.properties.obyekt_turi === 'maydon' ? '#22c55e' : '#3b82f6',
+        weight: 2.5,
+        fillOpacity: 0.4
+      }),
+      onEachFeature: (f, layer) => layer.bindPopup(`<b>${f.properties.nomi}</b><br>Turi: ${f.properties.bino_turi}<br>Maydoni: ${f.properties.maydon_m2} m²`)
+    }).addTo(map);
+
+    L.geoJSON(yollar, {
+      style: f => ({
+        color: f.properties.yol_turi === 'xizmat' ? '#f59e0b' : '#ef4444',
+        weight: 4
+      }),
+      onEachFeature: (f, layer) => layer.bindPopup(`<b>${f.properties.nomi}</b><br>Uzunligi: ${f.properties.uzunlik_m} m`)
+    }).addTo(map);
+
+    L.geoJSON(nuqtalar, {
+      pointToLayer: (f, latlng) => L.circleMarker(latlng, { radius: 6, fillColor: '#a855f7', color: '#fff', weight: 2, fillOpacity: 1 }),
+      onEachFeature: (f, layer) => layer.bindPopup(`<b>${f.properties.nomi}</b><br>Rejim: ${f.properties.ochiq_rejim}`)
+    }).addTo(map);
+
+    const tbody = document.getElementById('results');
+    let idx = 1;
+    let passed = 0;
+    let failed = 0;
+
+    function addRow(rule, obj, isOk, detail) {
+      if (isOk) passed++; else failed++;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${idx++}</td><td>${rule}</td><td>${obj}</td><td class="${isOk ? 'ok' : 'err'}">${isOk ? 'TO\'G\'RI' : 'XATO'}</td><td>${detail}</td>`;
+      tbody.appendChild(tr);
+    }
+
+    binolar.features.forEach(f => {
+      const ring = f.geometry.coordinates[0];
+      const first = ring[0];
+      const last = ring[ring.length - 1];
+      const closed = first[0] === last[0] && first[1] === last[1];
+      addRow("Poligon yopiqligi", f.properties.nomi, closed, closed ? "Boshlang'ich va oxirgi koordinata bir xil" : "Poligon halqasi yopilmagan");
+    });
+
+    let overlapCount = 0;
+    for (let i = 0; i < binolar.features.length; i++) {
+      for (let j = i + 1; j < binolar.features.length; j++) {
+        const f1 = binolar.features[i];
+        const f2 = binolar.features[j];
+        const intersection = turf.intersect(turf.featureCollection([f1, f2]));
+        if (intersection && turf.area(intersection) > 0.01) {
+          overlapCount++;
+          addRow("Poligonlar qoplashi", `${f1.properties.nomi} ↔ ${f2.properties.nomi}`, false, `Qoplash maydoni: ${turf.area(intersection).toFixed(2)} m²`);
+        }
+      }
+    }
+    if (overlapCount === 0) {
+      addRow("Poligonlar qoplashi", "Barcha 8 ta poligon juftligi", true, "Hech qanday o'zaro qoplash (overlap) aniqlanmadi");
+    }
+
+    const connections = [
+      [yollar.features[0], yollar.features[1], "Markaziy kirish xiyoboni ↔ Maydon ko'ndalang yo'lagi"],
+      [yollar.features[1], yollar.features[2], "Maydon ko'ndalang yo'lagi ↔ G'arbiy bino yon yo'lagi"],
+      [yollar.features[1], yollar.features[3], "Maydon ko'ndalang yo'lagi ↔ Sharqiy xizmat yo'lagi"],
+      [yollar.features[2], yollar.features[4], "G'arbiy bino yon yo'lagi ↔ Shimoliy bog'lovchi yo'lak"],
+      [yollar.features[3], yollar.features[4], "Sharqiy xizmat yo'lagi ↔ Shimoliy bog'lovchi yo'lak"]
+    ];
+
+    connections.forEach(([l1, l2, title]) => {
+      let minDist = Infinity;
+      l1.geometry.coordinates.forEach(c1 => {
+        l2.geometry.coordinates.forEach(c2 => {
+          const d = turf.distance(turf.point(c1), turf.point(c2), { units: 'meters' });
+          if (d < minDist) minDist = d;
+        });
+      });
+      const connected = minDist <= 0.05;
+      addRow("Yo'lak tutashuvi (uzilmaslik)", title, connected, `Tutashuv cho'qqilari orasidagi masofa: ${minDist.toFixed(3)} m`);
+    });
+
+    document.getElementById('stats').innerHTML = `
+      <div class="card"><span>Jami tekshiruvlar</span><strong>${passed + failed} ta</strong></div>
+      <div class="card" style="border-left-color:#15803d;"><span>Muvaffaqiyatli</span><strong>${passed} ta</strong></div>
+      <div class="card" style="border-left-color:#b91c1c;"><span>Xatolar</span><strong>${failed} ta</strong></div>
+    `;
+  </script>
+</body>
+</html>

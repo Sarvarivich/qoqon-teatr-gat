@@ -1,0 +1,310 @@
+{
+  "type": "FeatureCollection",
+  "name": "Soyibjonov_Sardorbek_MI2_binolar",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "nomi": "Asosiy teatr binosi",
+        "obyekt_turi": "bino",
+        "bino_turi": "madaniy",
+        "maydon_m2": 2450.5,
+        "qavat_soni": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.9418,
+              40.5289
+            ],
+            [
+              70.9426,
+              40.5289
+            ],
+            [
+              70.9426,
+              40.5284
+            ],
+            [
+              70.9418,
+              40.5284
+            ],
+            [
+              70.9418,
+              40.5289
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "nomi": "Katta konsert zali bloki",
+        "obyekt_turi": "bino",
+        "bino_turi": "madaniy",
+        "maydon_m2": 1820.0,
+        "qavat_soni": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.9427,
+              40.5289
+            ],
+            [
+              70.9434,
+              40.5289
+            ],
+            [
+              70.9434,
+              40.5284
+            ],
+            [
+              70.9427,
+              40.5284
+            ],
+            [
+              70.9427,
+              40.5289
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "nomi": "Ma'muriy bino",
+        "obyekt_turi": "bino",
+        "bino_turi": "mamuriy",
+        "maydon_m2": 760.2,
+        "qavat_soni": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.9415,
+              40.5282
+            ],
+            [
+              70.942,
+              40.5282
+            ],
+            [
+              70.942,
+              40.5278
+            ],
+            [
+              70.9415,
+              40.5278
+            ],
+            [
+              70.9415,
+              40.5282
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "nomi": "Kassa va ko'rgazma pavilyoni",
+        "obyekt_turi": "bino",
+        "bino_turi": "madaniy",
+        "maydon_m2": 540.0,
+        "qavat_soni": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.9421,
+              40.5282
+            ],
+            [
+              70.9426,
+              40.5282
+            ],
+            [
+              70.9426,
+              40.5279
+            ],
+            [
+              70.9421,
+              40.5279
+            ],
+            [
+              70.9421,
+              40.5282
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "nomi": "Dekoratsiya va ustaxona binosi",
+        "obyekt_turi": "bino",
+        "bino_turi": "xojalik",
+        "maydon_m2": 690.4,
+        "qavat_soni": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.9435,
+              40.5288
+            ],
+            [
+              70.9441,
+              40.5288
+            ],
+            [
+              70.9441,
+              40.5283
+            ],
+            [
+              70.9435,
+              40.5283
+            ],
+            [
+              70.9435,
+              40.5288
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 6,
+        "nomi": "Xo'jalik va texnik xizmat binosi",
+        "obyekt_turi": "bino",
+        "bino_turi": "xojalik",
+        "maydon_m2": 410.0,
+        "qavat_soni": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.9435,
+              40.5281
+            ],
+            [
+              70.944,
+              40.5281
+            ],
+            [
+              70.944,
+              40.5277
+            ],
+            [
+              70.9435,
+              40.5277
+            ],
+            [
+              70.9435,
+              40.5281
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 7,
+        "nomi": "Markaziy tantana maydoni",
+        "obyekt_turi": "maydon",
+        "bino_turi": "ochiq_maydon",
+        "maydon_m2": 3200.0,
+        "qavat_soni": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.9418,
+              40.5277
+            ],
+            [
+              70.9433,
+              40.5277
+            ],
+            [
+              70.9433,
+              40.527
+            ],
+            [
+              70.9418,
+              40.527
+            ],
+            [
+              70.9418,
+              40.5277
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 8,
+        "nomi": "Yozgi sahna va dam olish maydoni",
+        "obyekt_turi": "maydon",
+        "bino_turi": "ochiq_maydon",
+        "maydon_m2": 1550.0,
+        "qavat_soni": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.9412,
+              40.5288
+            ],
+            [
+              70.9417,
+              40.5288
+            ],
+            [
+              70.9417,
+              40.5283
+            ],
+            [
+              70.9412,
+              40.5283
+            ],
+            [
+              70.9412,
+              40.5288
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

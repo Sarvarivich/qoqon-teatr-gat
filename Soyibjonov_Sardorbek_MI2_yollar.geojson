@@ -1,0 +1,141 @@
+{
+  "type": "FeatureCollection",
+  "name": "Soyibjonov_Sardorbek_MI2_yollar",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "nomi": "Markaziy kirish xiyoboni",
+        "yol_turi": "piyodalar",
+        "uzunlik_m": 145.0,
+        "qoplama": "bruschatka"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            70.9423,
+            40.5266
+          ],
+          [
+            70.9423,
+            40.5274
+          ],
+          [
+            70.9423,
+            40.5279
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "nomi": "Maydon ko'ndalang yo'lagi",
+        "yol_turi": "piyodalar",
+        "uzunlik_m": 120.0,
+        "qoplama": "bruschatka"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            70.9415,
+            40.5274
+          ],
+          [
+            70.9423,
+            40.5274
+          ],
+          [
+            70.9435,
+            40.5274
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "nomi": "G'arbiy bino yon yo'lagi",
+        "yol_turi": "piyodalar",
+        "uzunlik_m": 165.0,
+        "qoplama": "asfalt"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            70.9415,
+            40.5274
+          ],
+          [
+            70.9415,
+            40.5282
+          ],
+          [
+            70.9415,
+            40.5288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "nomi": "Sharqiy xizmat yo'lagi",
+        "yol_turi": "xizmat",
+        "uzunlik_m": 180.0,
+        "qoplama": "asfalt"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            70.9435,
+            40.5274
+          ],
+          [
+            70.9435,
+            40.5281
+          ],
+          [
+            70.9435,
+            40.5288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "nomi": "Shimoliy bog'lovchi yo'lak",
+        "yol_turi": "piyodalar",
+        "uzunlik_m": 210.0,
+        "qoplama": "bruschatka"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            70.9415,
+            40.5288
+          ],
+          [
+            70.9423,
+            40.5289
+          ],
+          [
+            70.9435,
+            40.5288
+          ]
+        ]
+      }
+    }
+  ]
+}
